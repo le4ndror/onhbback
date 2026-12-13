@@ -1094,6 +1094,7 @@
 
     /* Botões e campos também em liquid glass */
     button,
+    .header-actions a,
     .btn-first,
     .btn-second,
     .custom-select-trigger,
@@ -1124,13 +1125,15 @@
       border-radius: 18px !important;
     }
 
-    button {
+    button,
+    .header-actions a {
       overflow: hidden;
       isolation: isolate;
     }
 
     /* faixa de brilho atravessando o botão */
-    button::before {
+    button::before,
+    .header-actions a::before {
       content: "";
       position: absolute;
       top: -30%;
@@ -1145,7 +1148,8 @@
       z-index: 0;
     }
 
-    button:hover {
+    button:hover,
+    .header-actions a:hover {
       background: rgba(255, 255, 255, 0.17) !important;
       border-color: rgba(255, 255, 255, 0.66) !important;
       transform: translateY(-3px) scale(1.03);
@@ -1156,7 +1160,8 @@
         0 0 26px rgba(255, 255, 255, 0.18);
     }
 
-    button:active {
+    button:active,
+    .header-actions a:active {
       transform: translateY(0) scale(.97);
     }
 
@@ -1198,7 +1203,8 @@
       .panel-card-custom::before,
       .card-custom::after,
       .panel-card-custom::after,
-      button::before {
+      button::before,
+    .header-actions a::before {
         animation: none !important;
       }
     }
