@@ -1399,6 +1399,63 @@
       top: -62px;
     }
 
+
+    /* globo mais um pouco pra baixo */
+    #globoFundo { top: -18px; }
+
+    /* lupa, botões de escolha e opções: tudo liquid glass transparente */
+    .search-wrapper .input-holder .search-icon,
+    .custom-select-trigger,
+    .custom-select-options,
+    .custom-select-option,
+    .filter-tag-checkbox + label,
+    select,
+    .pixel-input-field {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.42) !important;
+      backdrop-filter: blur(18px) saturate(175%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.6),
+        inset 0 -1px 0 rgba(255,255,255,.32),
+        inset 0 0 26px rgba(255,255,255,.14),
+        0 14px 32px rgba(0,0,0,.5) !important;
+      color: #fff !important;
+      transition: background .3s ease, border-color .3s ease, transform .3s cubic-bezier(.22,.8,.24,1), box-shadow .35s ease;
+    }
+
+    .search-wrapper .input-holder .search-icon:hover,
+    .custom-select-trigger:hover,
+    .custom-select-option:hover,
+    .filter-tag-checkbox + label:hover {
+      background: rgba(255, 255, 255, 0.18) !important;
+      border-color: rgba(255, 255, 255, 0.68) !important;
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .search-wrapper .input-holder .search-icon {
+      transform: translateY(-50%) !important;
+    }
+    .search-wrapper .input-holder .search-icon:hover {
+      transform: translateY(-50%) scale(1.07) !important;
+    }
+
+    .custom-select-options {
+      border-radius: 20px !important;
+      overflow: hidden;
+    }
+    .custom-select-option {
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none;
+    }
+    .filter-tag-checkbox:checked + label {
+      background: rgba(255, 255, 255, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.8) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 0 30px rgba(255,255,255,.22), 0 0 22px rgba(255,255,255,.18) !important;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
