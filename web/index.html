@@ -1766,6 +1766,19 @@
       }
     }
 
+
+    /* cor das caixas centrais só no canto superior direito */
+    .panel-card-custom.blue::before,
+    .card-custom.blue::before {
+      background: radial-gradient(58% 40% at 100% 0%, rgba(59, 130, 246, .55), rgba(59, 130, 246, 0) 70%);
+    }
+    .card-custom.green::before {
+      background: radial-gradient(58% 40% at 100% 0%, rgba(52, 211, 153, .52), rgba(52, 211, 153, 0) 70%);
+    }
+    .card-custom.red::before {
+      background: radial-gradient(58% 40% at 100% 0%, rgba(244, 114, 182, .50), rgba(244, 114, 182, 0) 70%);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
