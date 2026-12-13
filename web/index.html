@@ -1594,6 +1594,32 @@
       transform: translateY(-3px);
     }
 
+
+    /* ===== Liquid glass do modelo sign-in: refração na borda + luz que segue o mouse ===== */
+    .panel-card-custom,
+    .card-custom {
+      --mx: 50%;
+      --my: 0%;
+      backdrop-filter: blur(10px) saturate(1.55) brightness(1.05);
+      -webkit-backdrop-filter: blur(10px) saturate(1.55) brightness(1.05);
+    }
+    .panel-card-custom::after,
+    .card-custom::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: auto; height: auto;
+      left: 0; right: 0; top: 0; bottom: 0;
+      border-radius: inherit;
+      background: radial-gradient(340px circle at var(--mx) var(--my), rgba(255,255,255,.34), rgba(255,255,255,0) 62%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), inset 0 1px 1px rgba(255,255,255,.55);
+      filter: none;
+      pointer-events: none;
+      animation: none;
+      opacity: .85;
+      z-index: 0;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
@@ -2180,6 +2206,58 @@
           requestAnimationFrame(girar);
         })(ultimo);
       }
+    })();
+  </script>
+
+  <script>
+    /* Liquid glass (modelo sign-in): lente SVG que refrata a borda no Chromium,
+       luz na borda seguindo o mouse; nos outros navegadores fica o vidro fosco. */
+    (function () {
+      var BEZEL = 20;
+      function lensMap(w, h) {
+        var r = 30;
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><defs>'
+          + '<linearGradient id="x" x1="0" x2="1"><stop offset="0" stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient>'
+          + '<linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00f"/><stop offset="1" stop-color="#000"/></linearGradient>'
+          + '<filter id="b"><feGaussianBlur stdDeviation="' + (BEZEL / 2.4) + '"/></filter></defs>'
+          + '<rect width="' + w + '" height="' + h + '" fill="#000"/>'
+          + '<rect width="' + w + '" height="' + h + '" rx="' + r + '" fill="url(#x)"/>'
+          + '<rect width="' + w + '" height="' + h + '" rx="' + r + '" fill="url(#y)" style="mix-blend-mode:difference"/>'
+          + '<rect x="' + BEZEL + '" y="' + BEZEL + '" width="' + (w - BEZEL * 2) + '" height="' + (h - BEZEL * 2) + '" rx="' + (r - 8) + '" fill="#808080" filter="url(#b)"/></svg>';
+        return 'data:image/svg+xml,' + encodeURIComponent(svg);
+      }
+
+      var chromium = /Chrome\//.test(navigator.userAgent) && !/Edg\/|OPR\//.test(navigator.userAgent);
+      var refrata = chromium && window.CSS && CSS.supports('backdrop-filter', 'url(#x) blur(1px)');
+      var caixas = document.querySelectorAll('.panel-card-custom, .card-custom');
+
+      caixas.forEach(function (el, i) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+        });
+        if (!refrata) return;
+        var id = 'lente-vidro-' + i;
+        function aplicar() {
+          var w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+          if (!w || !h) return;
+          var antigo = document.getElementById(id);
+          if (antigo) antigo.remove();
+          var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('width', '0');
+          svg.setAttribute('height', '0');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.style.position = 'absolute';
+          svg.innerHTML = '<filter id="' + id + '" x="0" y="0" width="' + w + '" height="' + h + '" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">'
+            + '<feImage href="' + lensMap(w, h) + '" x="0" y="0" width="' + w + '" height="' + h + '" result="map"/>'
+            + '<feDisplacementMap in="SourceGraphic" in2="map" scale="-56" xChannelSelector="R" yChannelSelector="B"/></filter>';
+          document.body.appendChild(svg);
+          el.style.backdropFilter = 'url(#' + id + ') blur(2px) saturate(1.6) brightness(1.04)';
+        }
+        aplicar();
+        if (window.ResizeObserver) new ResizeObserver(aplicar).observe(el);
+      });
     })();
   </script>
 </body>
