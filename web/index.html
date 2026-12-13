@@ -1310,6 +1310,81 @@
     .search-wrapper .input-holder .search-input { line-height: 54px !important; }
     #globoFundo { width: min(760px, 92vw); height: min(760px, 92vw); top: -118px; opacity: .72; }
 
+
+    /* ===== Pasta sobre o título + caixas liquid glass + busca que abre na lupa ===== */
+    .hero-folder-stage { overflow: visible; }
+    .hero-folder-stage .folder-wrapper {
+      animation: folderMove 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate !important;
+      mix-blend-mode: normal;
+      left: 50% !important; right: auto !important; top: 62% !important;
+      z-index: 20;
+    }
+
+    .panel-card-custom,
+    .card-custom,
+    .card-custom.blue,
+    .card-custom.green,
+    .card-custom.red {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: 1px solid rgba(255, 255, 255, 0.36) !important;
+      border-radius: 24px !important;
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.55),
+        inset 0 -1px 0 rgba(255,255,255,.35),
+        inset 0 0 64px rgba(255,255,255,.13),
+        0 24px 54px rgba(0,0,0,.55) !important;
+      animation: vidro-respira 6s ease-in-out infinite;
+    }
+    .panel-card-custom:hover,
+    .card-custom:hover { background: rgba(255, 255, 255, 0.13) !important; }
+
+    button, .header-actions a, .custom-select-trigger, .pixel-input-field, input, select, textarea {
+      background: rgba(255, 255, 255, 0.09) !important;
+      border: 1px solid rgba(255, 255, 255, 0.36) !important;
+    }
+    button:hover, .header-actions a:hover { background: rgba(255, 255, 255, 0.17) !important; }
+
+    /* busca: fechada é só a lupa em círculo de vidro; clicou, abre a pílula */
+    .search-wrapper { width: auto !important; }
+    .search-wrapper .input-holder {
+      width: 60px !important; height: 60px !important;
+      border-radius: 999px !important; overflow: hidden;
+      background: rgba(255,255,255,.09) !important;
+      border: 1px solid rgba(255,255,255,.42) !important;
+      backdrop-filter: blur(18px) saturate(170%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 26px rgba(255,255,255,.14), 0 16px 38px rgba(0,0,0,.55) !important;
+      transition: width .5s cubic-bezier(.22,.8,.24,1), background .35s ease;
+      display: block;
+    }
+    .search-wrapper.active .input-holder {
+      width: min(620px, 88vw) !important;
+      background: rgba(255,255,255,.10) !important;
+    }
+    .search-wrapper .input-holder .search-input {
+      position: absolute !important; top: 0; left: 0;
+      width: 100% !important; height: 60px !important;
+      padding: 0 70px 0 26px !important;
+      opacity: 0 !important; pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .3s ease .12s, transform .3s ease .12s;
+      line-height: normal !important;
+    }
+    .search-wrapper.active .input-holder .search-input {
+      opacity: 1 !important; pointer-events: auto; transform: none;
+    }
+    .search-wrapper .input-holder .search-icon {
+      position: absolute !important; right: 3px !important; top: 50% !important;
+      transform: translateY(-50%) !important;
+      width: 52px !important; height: 52px !important; border-radius: 50% !important;
+      background: rgba(255,255,255,.14) !important;
+      border: 1px solid rgba(255,255,255,.4) !important;
+      margin: 0 !important;
+    }
+    .search-wrapper .close { display: block !important; }
+    .search-wrapper.active .close { opacity: 1; pointer-events: auto; right: -38px; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
