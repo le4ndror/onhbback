@@ -1209,6 +1209,95 @@
       }
     }
 
+
+    /* ===== Layout da imagem de referência: globo atrás, painéis azul-acinzentados ===== */
+    body {
+      background-color: #04070f !important;
+      background-image:
+        radial-gradient(ellipse 55% 42% at 86% 18%, rgba(190, 24, 120, 0.22), rgba(190, 24, 120, 0) 70%),
+        radial-gradient(ellipse 50% 40% at 12% 8%, rgba(20, 70, 140, 0.20), rgba(20, 70, 140, 0) 70%),
+        linear-gradient(rgba(120, 160, 220, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 160, 220, 0.045) 1px, transparent 1px);
+      background-size: auto, auto, 72px 72px, 72px 72px;
+      background-attachment: fixed;
+    }
+
+    header, footer, main, section { background-color: transparent !important; }
+    header { border-bottom: 1px solid rgba(140, 180, 240, 0.14); backdrop-filter: blur(14px); }
+    .hero-section { border-bottom: none !important; position: relative; padding-top: 3.2rem !important; }
+    #repositorio { position: relative; z-index: 2; }
+
+    /* globo de pontos girando atrás do hero */
+    #globoFundo {
+      position: absolute;
+      top: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(880px, 96vw);
+      height: min(880px, 96vw);
+      opacity: .82;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: radial-gradient(circle, #000 58%, transparent 74%);
+      -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 74%);
+    }
+    .hero-section > div { position: relative; z-index: 1; }
+
+    .hero-section h1 { text-shadow: 0 6px 34px rgba(0,0,0,.75); }
+    .hero-section h1 span { color: #ff1f8f !important; text-shadow: 0 0 26px rgba(255, 31, 143, .55); }
+    .hero-folder-stage .folder-wrapper {
+      right: 2%; left: auto; top: 6%;
+      transform: rotate(7deg) scale(.72);
+      opacity: .95;
+    }
+
+    /* busca larga em pílula, como na imagem */
+    .search-wrapper, .search-wrapper.active { width: min(620px, 92vw) !important; }
+    .search-wrapper .input-holder,
+    .search-wrapper.active .input-holder {
+      width: 100% !important; height: 54px !important;
+      border-radius: 999px !important;
+      background: rgba(10, 20, 38, 0.72) !important;
+      border: 1px solid rgba(150, 190, 245, 0.28) !important;
+      backdrop-filter: blur(18px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 18px 44px rgba(0,0,0,.55) !important;
+      display: flex; align-items: center;
+    }
+    .search-wrapper .input-holder .search-input {
+      position: static !important; width: 100% !important; height: 100% !important;
+      padding: 0 64px 0 26px !important; opacity: 1 !important;
+      background: transparent !important; border: none !important; box-shadow: none !important;
+      backdrop-filter: none; color: #e8eef8 !important; font-size: .92rem !important;
+    }
+    .search-wrapper .input-holder .search-icon {
+      position: absolute !important; right: 7px !important; top: 50% !important;
+      transform: translateY(-50%) !important;
+      width: 42px !important; height: 42px !important; border-radius: 50% !important;
+      background: rgba(255,255,255,.10) !important;
+    }
+    .search-wrapper .close { display: none !important; }
+
+    /* painéis azul-acinzentados translúcidos da imagem */
+    .panel-card-custom {
+      background: rgba(13, 27, 48, 0.74) !important;
+      border: 1px solid rgba(140, 180, 240, 0.20) !important;
+      border-radius: 18px !important;
+      backdrop-filter: blur(20px) saturate(150%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 54px rgba(0,0,0,.55) !important;
+      animation: none;
+    }
+    .panel-card-custom:hover { background: rgba(17, 34, 58, 0.82) !important; transform: none; }
+    .card-custom { border-radius: 18px !important; animation: none; }
+    .card-custom.blue { background: rgba(16, 42, 84, 0.72) !important; }
+    .card-custom.green { background: rgba(8, 62, 52, 0.72) !important; }
+    .card-custom.red { background: rgba(74, 30, 34, 0.72) !important; }
+
+    button, .header-actions a, .custom-select-trigger, .pixel-input-field, input, select, textarea {
+      background: rgba(16, 32, 56, 0.66) !important;
+      border: 1px solid rgba(140, 180, 240, 0.24) !important;
+    }
+    button:hover, .header-actions a:hover { background: rgba(26, 50, 84, 0.8) !important; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
@@ -1283,6 +1372,7 @@
   </header>
 
   <section class="hero-section py-10 bg-[#1c1d1a] border-b border-white/10">
+    <canvas id="globoFundo" aria-hidden="true"></canvas>
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
       
       <!-- Hero Folder Stage -->
@@ -1322,7 +1412,7 @@
       <div class="pt-4 max-w-3xl mx-auto flex flex-col items-center">
         <div class="search-wrapper" id="searchWrapper">
           <div class="input-holder">
-            <input type="text" class="search-input" id="mainSearchInput" placeholder="Digite palavra-chave, tema, autor ou período..." />
+            <input type="text" class="search-input" id="mainSearchInput" placeholder="Pesquisar no acervo..." />
             <button class="search-icon" id="searchIconBtn" title="Buscar no acervo">
               <i class="fa-solid fa-magnifying-glass text-white text-lg"></i>
             </button>
@@ -1697,5 +1787,104 @@
   </footer>
 
   <script src="leiah.js?v=9"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script>
+    /* Globo wireframe de pontos (adaptado do prompt globo.txt para JS puro + D3) */
+    (function () {
+      const canvas = document.getElementById('globoFundo');
+      if (!canvas || !window.d3) return;
+      const ctx = canvas.getContext('2d');
+      const tamanho = Math.min(880, window.innerWidth * 0.96);
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = tamanho * dpr;
+      canvas.height = tamanho * dpr;
+      ctx.scale(dpr, dpr);
+      const raio = tamanho / 2.35;
+      const projecao = d3.geoOrthographic()
+        .scale(raio)
+        .translate([tamanho / 2, tamanho / 2])
+        .clipAngle(90)
+        .rotate([38, -14]);
+      const caminho = d3.geoPath().projection(projecao).context(ctx);
+      let terra = null;
+      const pontos = [];
+
+      function dentroDoPoligono([x, y], poligono) {
+        let dentro = false;
+        for (let i = 0, j = poligono.length - 1; i < poligono.length; j = i++) {
+          const [xi, yi] = poligono[i], [xj, yj] = poligono[j];
+          if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dentro = !dentro;
+        }
+        return dentro;
+      }
+      function dentroDaFeature(ponto, feature) {
+        const g = feature.geometry;
+        const poligonos = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+        return poligonos.some(pol => dentroDoPoligono(ponto, pol[0]) && !pol.slice(1).some(furo => dentroDoPoligono(ponto, furo)));
+      }
+
+      function desenhar() {
+        ctx.clearRect(0, 0, tamanho, tamanho);
+        ctx.beginPath();
+        ctx.arc(tamanho / 2, tamanho / 2, raio, 0, 2 * Math.PI);
+        ctx.fillStyle = 'rgba(4, 10, 22, 0.55)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(190, 215, 250, 0.65)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        if (!terra) return;
+        ctx.beginPath();
+        caminho(d3.geoGraticule()());
+        ctx.strokeStyle = 'rgba(170, 205, 250, 0.20)';
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+        ctx.beginPath();
+        terra.features.forEach(f => caminho(f));
+        ctx.strokeStyle = 'rgba(210, 230, 255, 0.75)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(200, 222, 252, 0.85)';
+        for (const [lng, lat] of pontos) {
+          const p = projecao([lng, lat]);
+          if (!p) continue;
+          const dx = p[0] - tamanho / 2, dy = p[1] - tamanho / 2;
+          if (dx * dx + dy * dy > raio * raio) continue;
+          ctx.beginPath();
+          ctx.arc(p[0], p[1], 1.15, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+      }
+
+      fetch('https://raw.githubusercontent.com/martynafford/natural-earth-geojson/refs/heads/master/110m/physical/ne_110m_land.json')
+        .then(r => r.json())
+        .then(dados => {
+          terra = dados;
+          const passo = 1.35;
+          for (const feature of dados.features) {
+            const [[minLng, minLat], [maxLng, maxLat]] = d3.geoBounds(feature);
+            for (let lng = minLng; lng <= maxLng; lng += passo)
+              for (let lat = minLat; lat <= maxLat; lat += passo)
+                if (dentroDaFeature([lng, lat], feature)) pontos.push([lng, lat]);
+          }
+          desenhar();
+        })
+        .catch(() => desenhar());
+
+      const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduzido) {
+        let ultimo = performance.now();
+        (function girar(agora) {
+          if (agora - ultimo > 50) {
+            const [lng, lat] = projecao.rotate();
+            projecao.rotate([lng + 0.16, lat]);
+            desenhar();
+            ultimo = agora;
+          }
+          requestAnimationFrame(girar);
+        })(ultimo);
+      }
+    })();
+  </script>
 </body>
 </html>
