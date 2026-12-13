@@ -507,20 +507,55 @@
       margin-left: 1em;
     }
 
-    /* Blue Variation */
+
+    /* Liquid Glass: vidro translúcido com blur, brilho especular e borda luminosa */
+    .card-custom,
+    .panel-card-custom {
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 1px 0 0 rgba(255, 255, 255, 0.18),
+        inset 0 -18px 32px rgba(0, 0, 0, 0.28),
+        0.063em 0.75em 1.563em rgba(0, 0, 0, 0.45);
+    }
+
+    .card-custom::before,
+    .panel-card-custom::before {
+      content: "";
+      position: absolute;
+      top: -38%;
+      right: -14%;
+      width: 72%;
+      height: 82%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.20);
+      filter: blur(26px);
+      pointer-events: none;
+    }
+
+    .card-custom::after,
+    .panel-card-custom::after {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 1px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+    }
+
+    /* Blue Variation — liquid glass azul */
     .card-custom.blue {
-      background: radial-gradient(
-        ellipse at right top,
-        #00458f8f 0%,
-        #151419 45%,
-        #151419 100%
-      );
-      opacity: 0.95;
-      border: 1px solid rgba(90, 129, 255, 0.2);
+      background: rgba(0, 69, 143, 0.38);
+      border-color: rgba(140, 175, 255, 0.45);
     }
 
     .card-custom.blue:hover {
-      opacity: 1;
+      background: rgba(0, 69, 143, 0.48);
+      border-color: rgba(170, 200, 255, 0.65);
     }
 
     .card-custom.blue .icon {
@@ -530,7 +565,6 @@
     .card-custom.blue .progress-bar:after {
       width: 68%;
       background: #5a81ff;
-      background: linear-gradient(90deg, #1d1da3 0%, #4242cf 60%, #5a81ff 100%);
     }
 
     .card-custom.blue .btn-first:hover {
@@ -545,18 +579,13 @@
 
     /* Green Variation */
     .card-custom.green {
-      background: radial-gradient(
-        ellipse at right top,
-        #107667ed 0%,
-        #151419 47%,
-        #151419 100%
-      );
-      opacity: 0.95;
-      border: 1px solid rgba(46, 234, 157, 0.2);
+      background: rgba(16, 118, 103, 0.38);
+      border-color: rgba(110, 255, 205, 0.42);
     }
 
     .card-custom.green:hover {
-      opacity: 1;
+      background: rgba(16, 118, 103, 0.48);
+      border-color: rgba(150, 255, 220, 0.62);
     }
 
     .card-custom.green .icon {
@@ -580,18 +609,13 @@
 
     /* Red Variation */
     .card-custom.red {
-      background: radial-gradient(
-        ellipse at right top,
-        #a63d2a82 0%,
-        #151419 47%,
-        #151419 100%
-      );
-      opacity: 0.95;
-      border: 1px solid rgba(254, 108, 155, 0.2);
+      background: rgba(166, 61, 42, 0.38);
+      border-color: rgba(255, 165, 185, 0.42);
     }
 
     .card-custom.red:hover {
-      opacity: 1;
+      background: rgba(166, 61, 42, 0.48);
+      border-color: rgba(255, 190, 205, 0.62);
     }
 
     .card-custom.red .icon {
@@ -629,13 +653,8 @@
       font-family: "Poppins", sans-serif;
       overflow: hidden;
       transition: all 0.25s ease;
-      background: radial-gradient(
-        ellipse at right top,
-        rgba(19, 78, 94, 0.45) 0%,
-        #151419 50%,
-        #151419 100%
-      );
-      border: 1px solid rgba(42, 139, 158, 0.3);
+      background: rgba(19, 78, 94, 0.36);
+      border-color: rgba(120, 220, 240, 0.42);
     }
 
     .panel-card-custom:hover {
@@ -644,13 +663,8 @@
     }
 
     .panel-card-custom.magenta {
-      background: radial-gradient(
-        ellipse at right top,
-        rgba(138, 16, 91, 0.4) 0%,
-        #151419 50%,
-        #151419 100%
-      );
-      border: 1px solid rgba(138, 16, 91, 0.35);
+      background: rgba(138, 16, 91, 0.34);
+      border-color: rgba(255, 140, 205, 0.42);
     }
 
     .panel-card-custom.magenta:hover {
@@ -659,13 +673,8 @@
     }
 
     .panel-card-custom.blue {
-      background: radial-gradient(
-        ellipse at right top,
-        rgba(0, 69, 143, 0.4) 0%,
-        #151419 50%,
-        #151419 100%
-      );
-      border: 1px solid rgba(90, 129, 255, 0.25);
+      background: rgba(0, 69, 143, 0.36);
+      border-color: rgba(140, 175, 255, 0.45);
     }
 
     .panel-card-custom.blue:hover {
