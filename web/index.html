@@ -1392,6 +1392,13 @@
       padding-bottom: 0 !important;
     }
 
+
+    #globoFundo {
+      width: min(920px, 98vw);
+      height: min(920px, 98vw);
+      top: -62px;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
@@ -1889,7 +1896,7 @@
       const canvas = document.getElementById('globoFundo');
       if (!canvas || !window.d3) return;
       const ctx = canvas.getContext('2d');
-      const tamanho = Math.min(880, window.innerWidth * 0.96);
+      const tamanho = Math.min(920, window.innerWidth * 0.98);
       const dpr = window.devicePixelRatio || 1;
       canvas.width = tamanho * dpr;
       canvas.height = tamanho * dpr;
