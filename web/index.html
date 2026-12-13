@@ -1718,6 +1718,16 @@
       box-shadow: none !important;
     }
 
+
+    /* caixa liquid glass sem moldura interna: brilho direto no vidro */
+    .panel-card-custom::before,
+    .card-custom::before {
+      inset: 0 !important;
+      left: 0 !important; right: 0 !important; top: 0 !important;
+      border-radius: inherit !important;
+      box-shadow: none !important;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
