@@ -507,20 +507,55 @@
       margin-left: 1em;
     }
 
-    /* Blue Variation */
+
+    /* Liquid Glass: vidro translúcido com blur, brilho especular e borda luminosa */
+    .card-custom,
+    .panel-card-custom {
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 1px 0 0 rgba(255, 255, 255, 0.18),
+        inset 0 -18px 32px rgba(0, 0, 0, 0.28),
+        0.063em 0.75em 1.563em rgba(0, 0, 0, 0.45);
+    }
+
+    .card-custom::before,
+    .panel-card-custom::before {
+      content: "";
+      position: absolute;
+      top: -38%;
+      right: -14%;
+      width: 72%;
+      height: 82%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.20);
+      filter: blur(26px);
+      pointer-events: none;
+    }
+
+    .card-custom::after,
+    .panel-card-custom::after {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 1px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.65);
+      pointer-events: none;
+    }
+
+    /* Blue Variation — liquid glass azul */
     .card-custom.blue {
-      background: radial-gradient(
-        ellipse at right top,
-        #00458f8f 0%,
-        #151419 45%,
-        #151419 100%
-      );
-      opacity: 0.95;
-      border: 1px solid rgba(90, 129, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     .card-custom.blue:hover {
-      opacity: 1;
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.6);
     }
 
     .card-custom.blue .icon {
@@ -530,7 +565,6 @@
     .card-custom.blue .progress-bar:after {
       width: 68%;
       background: #5a81ff;
-      background: linear-gradient(90deg, #1d1da3 0%, #4242cf 60%, #5a81ff 100%);
     }
 
     .card-custom.blue .btn-first:hover {
@@ -545,18 +579,13 @@
 
     /* Green Variation */
     .card-custom.green {
-      background: radial-gradient(
-        ellipse at right top,
-        #107667ed 0%,
-        #151419 47%,
-        #151419 100%
-      );
-      opacity: 0.95;
-      border: 1px solid rgba(46, 234, 157, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     .card-custom.green:hover {
-      opacity: 1;
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.6);
     }
 
     .card-custom.green .icon {
@@ -580,18 +609,13 @@
 
     /* Red Variation */
     .card-custom.red {
-      background: radial-gradient(
-        ellipse at right top,
-        #a63d2a82 0%,
-        #151419 47%,
-        #151419 100%
-      );
-      opacity: 0.95;
-      border: 1px solid rgba(254, 108, 155, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     .card-custom.red:hover {
-      opacity: 1;
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.6);
     }
 
     .card-custom.red .icon {
@@ -629,48 +653,36 @@
       font-family: "Poppins", sans-serif;
       overflow: hidden;
       transition: all 0.25s ease;
-      background: radial-gradient(
-        ellipse at right top,
-        rgba(19, 78, 94, 0.45) 0%,
-        #151419 50%,
-        #151419 100%
-      );
-      border: 1px solid rgba(42, 139, 158, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     .panel-card-custom:hover {
-      border-color: rgba(42, 139, 158, 0.5);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(19, 78, 94, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.18);
     }
 
     .panel-card-custom.magenta {
-      background: radial-gradient(
-        ellipse at right top,
-        rgba(138, 16, 91, 0.4) 0%,
-        #151419 50%,
-        #151419 100%
-      );
-      border: 1px solid rgba(138, 16, 91, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     .panel-card-custom.magenta:hover {
-      border-color: rgba(236, 72, 153, 0.5);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(138, 16, 91, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.18);
     }
 
     .panel-card-custom.blue {
-      background: radial-gradient(
-        ellipse at right top,
-        rgba(0, 69, 143, 0.4) 0%,
-        #151419 50%,
-        #151419 100%
-      );
-      border: 1px solid rgba(90, 129, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
     .panel-card-custom.blue:hover {
-      border-color: rgba(90, 129, 255, 0.5);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(90, 129, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.18);
     }
 
     /* Estilos para os Campos de Filtro: Letras escuras/sóbrias e Animação de Abertura */
@@ -996,6 +1008,661 @@
         .hero-folder-stage .folder-wrapper { transform: translate(-50%, -50%); opacity: .35; }
       }
     }
+
+    /* ===== Preto mais escuro + Liquid Glass em caixas e botões (com animações) ===== */
+    :root {
+      --bg-academic: #050506;
+      --card-bg: rgba(255, 255, 255, 0.07);
+    }
+
+    body,
+    header,
+    footer,
+    main,
+    section {
+      background-color: #050506 !important;
+    }
+
+    /* Caixa de vidro igual à imagem: transparente, bordas luminosas e brilho nas extremidades */
+    .card-custom,
+    .panel-card-custom {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px !important;
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: 1px solid rgba(255, 255, 255, 0.38) !important;
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 0 64px rgba(255, 255, 255, 0.13),
+        inset 18px 0 38px rgba(255, 255, 255, 0.07),
+        inset -18px 0 38px rgba(255, 255, 255, 0.07),
+        0 24px 54px rgba(0, 0, 0, 0.62);
+      transition: transform .45s cubic-bezier(.22, .8, .24, 1), background .35s ease, border-color .35s ease, box-shadow .45s ease;
+      animation: vidro-respira 6s ease-in-out infinite;
+    }
+
+    /* ponto de luz correndo na borda superior */
+    .card-custom::before,
+    .panel-card-custom::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 12%;
+      width: 34%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.98);
+      filter: blur(2px);
+      box-shadow: 0 0 18px 5px rgba(255, 255, 255, 0.75);
+      pointer-events: none;
+      animation: luz-borda-topo 5.5s ease-in-out infinite alternate;
+    }
+
+    /* ponto de luz correndo na borda inferior, em sentido contrário */
+    .card-custom::after,
+    .panel-card-custom::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      right: 12%;
+      left: auto;
+      width: 34%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.98);
+      filter: blur(2px);
+      box-shadow: 0 0 18px 5px rgba(255, 255, 255, 0.75);
+      pointer-events: none;
+      animation: luz-borda-base 5.5s ease-in-out infinite alternate;
+    }
+
+    .card-custom:hover,
+    .panel-card-custom:hover {
+      background: rgba(255, 255, 255, 0.13) !important;
+      border-color: rgba(255, 255, 255, 0.62) !important;
+      transform: translateY(-5px) scale(1.012);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 0 76px rgba(255, 255, 255, 0.2),
+        0 32px 64px rgba(0, 0, 0, 0.7),
+        0 0 34px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Botões e campos também em liquid glass */
+    button,
+    .header-actions a,
+    .btn-first,
+    .btn-second,
+    .custom-select-trigger,
+    .pixel-input-field,
+    input,
+    select,
+    textarea {
+      position: relative;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.09) !important;
+      border: 1px solid rgba(255, 255, 255, 0.38) !important;
+      color: #fff !important;
+      backdrop-filter: blur(16px) saturate(170%);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 0 26px rgba(255, 255, 255, 0.12),
+        0 12px 28px rgba(0, 0, 0, 0.5);
+      transition: transform .3s cubic-bezier(.22, .8, .24, 1), background .3s ease, border-color .3s ease, box-shadow .35s ease;
+    }
+
+    input,
+    select,
+    textarea,
+    .custom-select-trigger,
+    .pixel-input-field {
+      border-radius: 18px !important;
+    }
+
+    button,
+    .header-actions a {
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* faixa de brilho atravessando o botão */
+    button::before,
+    .header-actions a::before {
+      content: "";
+      position: absolute;
+      top: -30%;
+      bottom: -30%;
+      left: -45%;
+      width: 34%;
+      background: rgba(255, 255, 255, 0.34);
+      filter: blur(9px);
+      transform: skewX(-22deg);
+      pointer-events: none;
+      animation: brilho-botao 4.6s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    button:hover,
+    .header-actions a:hover {
+      background: rgba(255, 255, 255, 0.17) !important;
+      border-color: rgba(255, 255, 255, 0.66) !important;
+      transform: translateY(-3px) scale(1.03);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        inset 0 0 34px rgba(255, 255, 255, 0.2),
+        0 18px 36px rgba(0, 0, 0, 0.62),
+        0 0 26px rgba(255, 255, 255, 0.18);
+    }
+
+    button:active,
+    .header-actions a:active {
+      transform: translateY(0) scale(.97);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 3px;
+    }
+
+    @keyframes luz-borda-topo {
+      from { left: 8%; opacity: .65; }
+      50% { opacity: 1; }
+      to { left: 58%; opacity: .65; }
+    }
+
+    @keyframes luz-borda-base {
+      from { right: 8%; opacity: .65; }
+      50% { opacity: 1; }
+      to { right: 58%; opacity: .65; }
+    }
+
+    @keyframes brilho-botao {
+      0%, 55% { left: -45%; opacity: 0; }
+      68% { opacity: 1; }
+      88%, 100% { left: 118%; opacity: 0; }
+    }
+
+    @keyframes vidro-respira {
+      0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.35), inset 0 0 56px rgba(255,255,255,.11), 0 24px 54px rgba(0,0,0,.62); }
+      50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.68), inset 0 -1px 0 rgba(255,255,255,.46), inset 0 0 78px rgba(255,255,255,.19), 0 28px 60px rgba(0,0,0,.66), 0 0 26px rgba(255,255,255,.1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-custom,
+      .panel-card-custom,
+      .card-custom::before,
+      .panel-card-custom::before,
+      .card-custom::after,
+      .panel-card-custom::after,
+      button::before,
+    .header-actions a::before {
+        animation: none !important;
+      }
+    }
+
+
+    /* ===== Layout da imagem de referência: globo atrás, painéis azul-acinzentados ===== */
+    body {
+      background-color: #04070f !important;
+      background-image:
+        radial-gradient(ellipse 55% 42% at 86% 18%, rgba(190, 24, 120, 0.22), rgba(190, 24, 120, 0) 70%),
+        radial-gradient(ellipse 50% 40% at 12% 8%, rgba(20, 70, 140, 0.20), rgba(20, 70, 140, 0) 70%),
+        linear-gradient(rgba(120, 160, 220, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 160, 220, 0.045) 1px, transparent 1px);
+      background-size: auto, auto, 72px 72px, 72px 72px;
+      background-attachment: fixed;
+    }
+
+    header, footer, main, section { background-color: transparent !important; }
+    header { border-bottom: 1px solid rgba(140, 180, 240, 0.14); backdrop-filter: blur(14px); }
+    .hero-section { border-bottom: none !important; position: relative; padding-top: 3.2rem !important; }
+    #repositorio { position: relative; z-index: 2; }
+
+    /* globo de pontos girando atrás do hero */
+    #globoFundo {
+      position: absolute;
+      top: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(880px, 96vw);
+      height: min(880px, 96vw);
+      opacity: .82;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: radial-gradient(circle, #000 58%, transparent 74%);
+      -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 74%);
+    }
+    .hero-section > div { position: relative; z-index: 1; }
+
+    .hero-section h1 { text-shadow: 0 6px 34px rgba(0,0,0,.75); }
+    .hero-section h1 span { color: #ff1f8f !important; text-shadow: 0 0 26px rgba(255, 31, 143, .55); }
+    .hero-folder-stage .folder-wrapper {
+      right: 2%; left: auto; top: 6%;
+      transform: rotate(7deg) scale(.72);
+      opacity: .95;
+    }
+
+    /* busca larga em pílula, como na imagem */
+    .search-wrapper, .search-wrapper.active { width: min(620px, 92vw) !important; }
+    .search-wrapper .input-holder,
+    .search-wrapper.active .input-holder {
+      width: 100% !important; height: 54px !important;
+      border-radius: 999px !important;
+      background: rgba(10, 20, 38, 0.72) !important;
+      border: 1px solid rgba(150, 190, 245, 0.28) !important;
+      backdrop-filter: blur(18px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 18px 44px rgba(0,0,0,.55) !important;
+      display: flex; align-items: center;
+    }
+    .search-wrapper .input-holder .search-input {
+      position: static !important; width: 100% !important; height: 100% !important;
+      padding: 0 64px 0 26px !important; opacity: 1 !important;
+      background: transparent !important; border: none !important; box-shadow: none !important;
+      backdrop-filter: none; color: #e8eef8 !important; font-size: .92rem !important;
+    }
+    .search-wrapper .input-holder .search-icon {
+      position: absolute !important; right: 7px !important; top: 50% !important;
+      transform: translateY(-50%) !important;
+      width: 42px !important; height: 42px !important; border-radius: 50% !important;
+      background: rgba(255,255,255,.10) !important;
+    }
+    .search-wrapper .close { display: none !important; }
+
+    /* painéis azul-acinzentados translúcidos da imagem */
+    .panel-card-custom {
+      background: rgba(13, 27, 48, 0.74) !important;
+      border: 1px solid rgba(140, 180, 240, 0.20) !important;
+      border-radius: 18px !important;
+      backdrop-filter: blur(20px) saturate(150%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 54px rgba(0,0,0,.55) !important;
+      animation: none;
+    }
+    .panel-card-custom:hover { background: rgba(17, 34, 58, 0.82) !important; transform: none; }
+    .card-custom { border-radius: 18px !important; animation: none; }
+    .card-custom.blue { background: rgba(16, 42, 84, 0.72) !important; }
+    .card-custom.green { background: rgba(8, 62, 52, 0.72) !important; }
+    .card-custom.red { background: rgba(74, 30, 34, 0.72) !important; }
+
+    button, .header-actions a, .custom-select-trigger, .pixel-input-field, input, select, textarea {
+      background: rgba(16, 32, 56, 0.66) !important;
+      border: 1px solid rgba(140, 180, 240, 0.24) !important;
+    }
+    button:hover, .header-actions a:hover { background: rgba(26, 50, 84, 0.8) !important; }
+
+
+    /* ajustes finos da réplica */
+    .hero-folder-stage { overflow: visible; }
+    .hero-folder-stage .folder-wrapper {
+      animation: none !important;
+      mix-blend-mode: normal;
+      left: auto !important; right: 1.5%; top: -18%;
+      transform: rotate(7deg) scale(.78);
+    }
+    .search-wrapper .input-holder .search-input { line-height: 54px !important; }
+    #globoFundo { width: min(760px, 92vw); height: min(760px, 92vw); top: -118px; opacity: .72; }
+
+
+    /* ===== Pasta sobre o título + caixas liquid glass + busca que abre na lupa ===== */
+    .hero-folder-stage { overflow: visible; }
+    .hero-folder-stage .folder-wrapper {
+      animation: folderMove 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate !important;
+      mix-blend-mode: normal;
+      left: 50% !important; right: auto !important; top: 62% !important;
+      z-index: 20;
+    }
+
+    .panel-card-custom,
+    .card-custom,
+    .card-custom.blue,
+    .card-custom.green,
+    .card-custom.red {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: 1px solid rgba(255, 255, 255, 0.36) !important;
+      border-radius: 24px !important;
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.55),
+        inset 0 -1px 0 rgba(255,255,255,.35),
+        inset 0 0 64px rgba(255,255,255,.13),
+        0 24px 54px rgba(0,0,0,.55) !important;
+      animation: vidro-respira 6s ease-in-out infinite;
+    }
+    .panel-card-custom:hover,
+    .card-custom:hover { background: rgba(255, 255, 255, 0.13) !important; }
+
+    button, .header-actions a, .custom-select-trigger, .pixel-input-field, input, select, textarea {
+      background: rgba(255, 255, 255, 0.09) !important;
+      border: 1px solid rgba(255, 255, 255, 0.36) !important;
+    }
+    button:hover, .header-actions a:hover { background: rgba(255, 255, 255, 0.17) !important; }
+
+    /* busca: fechada é só a lupa em círculo de vidro; clicou, abre a pílula */
+    .search-wrapper { width: auto !important; }
+    .search-wrapper .input-holder {
+      width: 60px !important; height: 60px !important;
+      border-radius: 999px !important; overflow: hidden;
+      background: rgba(255,255,255,.09) !important;
+      border: 1px solid rgba(255,255,255,.42) !important;
+      backdrop-filter: blur(18px) saturate(170%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 26px rgba(255,255,255,.14), 0 16px 38px rgba(0,0,0,.55) !important;
+      transition: width .5s cubic-bezier(.22,.8,.24,1), background .35s ease;
+      display: block;
+    }
+    .search-wrapper.active .input-holder {
+      width: min(620px, 88vw) !important;
+      background: rgba(255,255,255,.10) !important;
+    }
+    .search-wrapper .input-holder .search-input {
+      position: absolute !important; top: 0; left: 0;
+      width: 100% !important; height: 60px !important;
+      padding: 0 70px 0 26px !important;
+      opacity: 0 !important; pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .3s ease .12s, transform .3s ease .12s;
+      line-height: normal !important;
+    }
+    .search-wrapper.active .input-holder .search-input {
+      opacity: 1 !important; pointer-events: auto; transform: none;
+    }
+    .search-wrapper .input-holder .search-icon {
+      position: absolute !important; right: 3px !important; top: 50% !important;
+      transform: translateY(-50%) !important;
+      width: 52px !important; height: 52px !important; border-radius: 50% !important;
+      background: rgba(255,255,255,.14) !important;
+      border: 1px solid rgba(255,255,255,.4) !important;
+      margin: 0 !important;
+    }
+    .search-wrapper .close { display: block !important; }
+    .search-wrapper.active .close { opacity: 1; pointer-events: auto; right: -38px; }
+
+
+    .search-wrapper.active .input-holder .search-input {
+      line-height: 60px !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+
+
+    #globoFundo {
+      width: min(920px, 98vw);
+      height: min(920px, 98vw);
+      top: -62px;
+    }
+
+
+    /* globo mais um pouco pra baixo */
+    #globoFundo { top: -18px; }
+
+    /* lupa, botões de escolha e opções: tudo liquid glass transparente */
+    .search-wrapper .input-holder .search-icon,
+    .custom-select-trigger,
+    .custom-select-options,
+    .custom-select-option,
+    .filter-tag-checkbox + label,
+    select,
+    .pixel-input-field {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.42) !important;
+      backdrop-filter: blur(18px) saturate(175%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.6),
+        inset 0 -1px 0 rgba(255,255,255,.32),
+        inset 0 0 26px rgba(255,255,255,.14),
+        0 14px 32px rgba(0,0,0,.5) !important;
+      color: #fff !important;
+      transition: background .3s ease, border-color .3s ease, transform .3s cubic-bezier(.22,.8,.24,1), box-shadow .35s ease;
+    }
+
+    .search-wrapper .input-holder .search-icon:hover,
+    .custom-select-trigger:hover,
+    .custom-select-option:hover,
+    .filter-tag-checkbox + label:hover {
+      background: rgba(255, 255, 255, 0.18) !important;
+      border-color: rgba(255, 255, 255, 0.68) !important;
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .search-wrapper .input-holder .search-icon {
+      transform: translateY(-50%) !important;
+    }
+    .search-wrapper .input-holder .search-icon:hover {
+      transform: translateY(-50%) scale(1.07) !important;
+    }
+
+    .custom-select-options {
+      border-radius: 20px !important;
+      overflow: hidden;
+    }
+    .custom-select-option {
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none;
+    }
+    .filter-tag-checkbox:checked + label {
+      background: rgba(255, 255, 255, 0.24) !important;
+      border-color: rgba(255, 255, 255, 0.8) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 0 30px rgba(255,255,255,.22), 0 0 22px rgba(255,255,255,.18) !important;
+    }
+
+
+    /* menu de opções e busca em liquid glass de verdade (transparente, sem fundo sólido) */
+    .custom-options-menu {
+      background: rgba(255, 255, 255, 0.13) !important;
+      border: 1px solid rgba(255, 255, 255, 0.45) !important;
+      border-radius: 20px !important;
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.65),
+        inset 0 -1px 0 rgba(255,255,255,.3),
+        inset 0 0 44px rgba(255,255,255,.16),
+        0 24px 52px rgba(0,0,0,.55) !important;
+    }
+    .custom-option {
+      background: transparent !important;
+      color: #f4f7fc !important;
+      border-bottom: 1px solid rgba(255,255,255,.14) !important;
+    }
+    .custom-option:hover {
+      background: rgba(255, 255, 255, 0.20) !important;
+      color: #fff !important;
+    }
+    .custom-option.selected {
+      background: rgba(255, 255, 255, 0.30) !important;
+      color: #fff !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 30px rgba(255,255,255,.2);
+    }
+    .custom-option.selected::after { color: #fff !important; }
+
+    .search-wrapper .input-holder,
+    .search-wrapper.active .input-holder {
+      background: rgba(255, 255, 255, 0.15) !important;
+      border: 1px solid rgba(255, 255, 255, 0.55) !important;
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.7),
+        inset 0 -1px 0 rgba(255,255,255,.38),
+        inset 0 0 40px rgba(255,255,255,.18),
+        0 20px 46px rgba(0,0,0,.5) !important;
+    }
+    .search-wrapper .input-holder .search-input {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    .search-wrapper .input-holder .search-icon {
+      background: rgba(255, 255, 255, 0.20) !important;
+      border: 1px solid rgba(255, 255, 255, 0.6) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 0 24px rgba(255,255,255,.24), 0 10px 24px rgba(0,0,0,.4) !important;
+    }
+
+
+    #mainSearchInput {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    .custom-options-menu {
+      background: rgba(255, 255, 255, 0.20) !important;
+      backdrop-filter: blur(36px) saturate(185%);
+      -webkit-backdrop-filter: blur(36px) saturate(185%);
+    }
+
+
+    #yearStart, #yearEnd {
+      background: rgba(255, 255, 255, 0.13) !important;
+      background-color: rgba(255, 255, 255, 0.13) !important;
+      border: 1px solid rgba(255, 255, 255, 0.5) !important;
+      border-radius: 16px !important;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.32), inset 0 0 28px rgba(255,255,255,.16), 0 12px 28px rgba(0,0,0,.45) !important;
+      color: #fff !important;
+    }
+    #yearStart:hover, #yearEnd:hover,
+    #yearStart:focus, #yearEnd:focus {
+      background: rgba(255, 255, 255, 0.20) !important;
+      border-color: rgba(255, 255, 255, 0.75) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 0 34px rgba(255,255,255,.22), 0 0 22px rgba(255,255,255,.16) !important;
+      outline: none !important;
+    }
+
+
+    /* ===== Fórmula liquid glass do modelo Nimbus (tone dark) nas caixas ===== */
+    .panel-card-custom,
+    .card-custom {
+      background: rgba(10, 18, 40, 0.28) !important;
+      border: none !important;
+      border-radius: 28px !important;
+      backdrop-filter: blur(12px) saturate(1.2) brightness(1.06);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2) brightness(1.06);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.3),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+        0 18px 44px -20px rgba(0, 0, 0, 0.7) !important;
+      animation: none;
+    }
+
+    /* poça de água do modelo: brilho radial no topo + tint azulado */
+    .panel-card-custom::before,
+    .card-custom::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      width: auto; height: auto;
+      left: 8px; right: 8px; top: 8px;
+      border-radius: 20px;
+      background:
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(140, 200, 255, 0.18);
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.95),
+        inset 0 -2px 8px rgba(0,162,255,.2),
+        inset 0 0 0 1px rgba(255,255,255,.55),
+        0 8px 20px -10px rgba(0,70,140,.45);
+      filter: none;
+      pointer-events: none;
+      animation: none;
+      opacity: .55;
+      transition: opacity .45s ease;
+      z-index: 0;
+    }
+    .panel-card-custom:hover::before,
+    .card-custom:hover::before { opacity: .9; }
+    .panel-card-custom > *,
+    .card-custom > * { position: relative; z-index: 1; }
+
+    .panel-card-custom:hover,
+    .card-custom:hover {
+      background: rgba(10, 18, 40, 0.34) !important;
+      transform: translateY(-3px);
+    }
+
+
+    /* ===== Liquid glass do modelo sign-in: refração na borda + luz que segue o mouse ===== */
+    .panel-card-custom,
+    .card-custom {
+      --mx: 50%;
+      --my: 0%;
+      backdrop-filter: blur(10px) saturate(1.55) brightness(1.05);
+      -webkit-backdrop-filter: blur(10px) saturate(1.55) brightness(1.05);
+    }
+    .panel-card-custom::after,
+    .card-custom::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: auto; height: auto;
+      left: 0; right: 0; top: 0; bottom: 0;
+      border-radius: inherit;
+      background: radial-gradient(340px circle at var(--mx) var(--my), rgba(255,255,255,.34), rgba(255,255,255,0) 62%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), inset 0 1px 1px rgba(255,255,255,.55);
+      filter: none;
+      pointer-events: none;
+      animation: none;
+      opacity: .85;
+      z-index: 0;
+    }
+
+
+    /* tons de cor no topo das caixas, como na imagem */
+    #filterPanel::before {
+      background:
+        radial-gradient(120% 52% at 50% 0%, rgba(45, 212, 191, .42), rgba(45, 212, 191, 0) 62%),
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(45, 212, 191, 0.14);
+    }
+    .panel-card-custom.blue::before,
+    .card-custom.blue::before {
+      background:
+        radial-gradient(120% 52% at 50% 0%, rgba(59, 130, 246, .48), rgba(59, 130, 246, 0) 62%),
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(59, 130, 246, 0.16);
+    }
+    .panel-card-custom.magenta::before {
+      background:
+        radial-gradient(120% 52% at 50% 0%, rgba(217, 70, 239, .40), rgba(217, 70, 239, 0) 62%),
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(217, 70, 239, 0.13);
+    }
+    .card-custom.green::before {
+      background:
+        radial-gradient(120% 52% at 50% 0%, rgba(52, 211, 153, .44), rgba(52, 211, 153, 0) 62%),
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(52, 211, 153, 0.15);
+    }
+    .card-custom.red::before {
+      background:
+        radial-gradient(120% 52% at 50% 0%, rgba(244, 114, 182, .42), rgba(244, 114, 182, 0) 62%),
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(244, 114, 182, 0.14);
+    }
+
+
+    /* cor no topo só nas caixas centrais */
+    #filterPanel::before,
+    .panel-card-custom.magenta::before {
+      background:
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(140, 200, 255, 0.18);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
@@ -1070,6 +1737,7 @@
   </header>
 
   <section class="hero-section py-10 bg-[#1c1d1a] border-b border-white/10">
+    <canvas id="globoFundo" aria-hidden="true"></canvas>
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
       
       <!-- Hero Folder Stage -->
@@ -1109,7 +1777,7 @@
       <div class="pt-4 max-w-3xl mx-auto flex flex-col items-center">
         <div class="search-wrapper" id="searchWrapper">
           <div class="input-holder">
-            <input type="text" class="search-input" id="mainSearchInput" placeholder="Digite palavra-chave, tema, autor ou período..." />
+            <input type="text" class="search-input" id="mainSearchInput" placeholder="Pesquisar no acervo..." />
             <button class="search-icon" id="searchIconBtn" title="Buscar no acervo">
               <i class="fa-solid fa-magnifying-glass text-white text-lg"></i>
             </button>
@@ -1484,5 +2152,156 @@
   </footer>
 
   <script src="leiah.js?v=9"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script>
+    /* Globo wireframe de pontos (adaptado do prompt globo.txt para JS puro + D3) */
+    (function () {
+      const canvas = document.getElementById('globoFundo');
+      if (!canvas || !window.d3) return;
+      const ctx = canvas.getContext('2d');
+      const tamanho = Math.min(920, window.innerWidth * 0.98);
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = tamanho * dpr;
+      canvas.height = tamanho * dpr;
+      ctx.scale(dpr, dpr);
+      const raio = tamanho / 2.35;
+      const projecao = d3.geoOrthographic()
+        .scale(raio)
+        .translate([tamanho / 2, tamanho / 2])
+        .clipAngle(90)
+        .rotate([38, -14]);
+      const caminho = d3.geoPath().projection(projecao).context(ctx);
+      let terra = null;
+      const pontos = [];
+
+      function dentroDoPoligono([x, y], poligono) {
+        let dentro = false;
+        for (let i = 0, j = poligono.length - 1; i < poligono.length; j = i++) {
+          const [xi, yi] = poligono[i], [xj, yj] = poligono[j];
+          if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dentro = !dentro;
+        }
+        return dentro;
+      }
+      function dentroDaFeature(ponto, feature) {
+        const g = feature.geometry;
+        const poligonos = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+        return poligonos.some(pol => dentroDoPoligono(ponto, pol[0]) && !pol.slice(1).some(furo => dentroDoPoligono(ponto, furo)));
+      }
+
+      function desenhar() {
+        ctx.clearRect(0, 0, tamanho, tamanho);
+        ctx.beginPath();
+        ctx.arc(tamanho / 2, tamanho / 2, raio, 0, 2 * Math.PI);
+        ctx.fillStyle = 'rgba(4, 10, 22, 0.55)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(190, 215, 250, 0.65)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        if (!terra) return;
+        ctx.beginPath();
+        caminho(d3.geoGraticule()());
+        ctx.strokeStyle = 'rgba(170, 205, 250, 0.20)';
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+        ctx.beginPath();
+        terra.features.forEach(f => caminho(f));
+        ctx.strokeStyle = 'rgba(210, 230, 255, 0.75)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(200, 222, 252, 0.85)';
+        for (const [lng, lat] of pontos) {
+          const p = projecao([lng, lat]);
+          if (!p) continue;
+          const dx = p[0] - tamanho / 2, dy = p[1] - tamanho / 2;
+          if (dx * dx + dy * dy > raio * raio) continue;
+          ctx.beginPath();
+          ctx.arc(p[0], p[1], 1.15, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+      }
+
+      fetch('https://raw.githubusercontent.com/martynafford/natural-earth-geojson/refs/heads/master/110m/physical/ne_110m_land.json')
+        .then(r => r.json())
+        .then(dados => {
+          terra = dados;
+          const passo = 1.35;
+          for (const feature of dados.features) {
+            const [[minLng, minLat], [maxLng, maxLat]] = d3.geoBounds(feature);
+            for (let lng = minLng; lng <= maxLng; lng += passo)
+              for (let lat = minLat; lat <= maxLat; lat += passo)
+                if (dentroDaFeature([lng, lat], feature)) pontos.push([lng, lat]);
+          }
+          desenhar();
+        })
+        .catch(() => desenhar());
+
+      const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduzido) {
+        let ultimo = performance.now();
+        (function girar(agora) {
+          if (agora - ultimo > 50) {
+            const [lng, lat] = projecao.rotate();
+            projecao.rotate([lng + 0.16, lat]);
+            desenhar();
+            ultimo = agora;
+          }
+          requestAnimationFrame(girar);
+        })(ultimo);
+      }
+    })();
+  </script>
+
+  <script>
+    /* Liquid glass (modelo sign-in): lente SVG que refrata a borda no Chromium,
+       luz na borda seguindo o mouse; nos outros navegadores fica o vidro fosco. */
+    (function () {
+      var BEZEL = 20;
+      function lensMap(w, h) {
+        var r = 30;
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><defs>'
+          + '<linearGradient id="x" x1="0" x2="1"><stop offset="0" stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient>'
+          + '<linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00f"/><stop offset="1" stop-color="#000"/></linearGradient>'
+          + '<filter id="b"><feGaussianBlur stdDeviation="' + (BEZEL / 2.4) + '"/></filter></defs>'
+          + '<rect width="' + w + '" height="' + h + '" fill="#000"/>'
+          + '<rect width="' + w + '" height="' + h + '" rx="' + r + '" fill="url(#x)"/>'
+          + '<rect width="' + w + '" height="' + h + '" rx="' + r + '" fill="url(#y)" style="mix-blend-mode:difference"/>'
+          + '<rect x="' + BEZEL + '" y="' + BEZEL + '" width="' + (w - BEZEL * 2) + '" height="' + (h - BEZEL * 2) + '" rx="' + (r - 8) + '" fill="#808080" filter="url(#b)"/></svg>';
+        return 'data:image/svg+xml,' + encodeURIComponent(svg);
+      }
+
+      var chromium = /Chrome\//.test(navigator.userAgent) && !/Edg\/|OPR\//.test(navigator.userAgent);
+      var refrata = chromium && window.CSS && CSS.supports('backdrop-filter', 'url(#x) blur(1px)');
+      var caixas = document.querySelectorAll('.panel-card-custom, .card-custom');
+
+      caixas.forEach(function (el, i) {
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+        });
+        if (!refrata) return;
+        var id = 'lente-vidro-' + i;
+        function aplicar() {
+          var w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+          if (!w || !h) return;
+          var antigo = document.getElementById(id);
+          if (antigo) antigo.remove();
+          var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('width', '0');
+          svg.setAttribute('height', '0');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.style.position = 'absolute';
+          svg.innerHTML = '<filter id="' + id + '" x="0" y="0" width="' + w + '" height="' + h + '" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">'
+            + '<feImage href="' + lensMap(w, h) + '" x="0" y="0" width="' + w + '" height="' + h + '" result="map"/>'
+            + '<feDisplacementMap in="SourceGraphic" in2="map" scale="-56" xChannelSelector="R" yChannelSelector="B"/></filter>';
+          document.body.appendChild(svg);
+          el.style.backdropFilter = 'url(#' + id + ') blur(2px) saturate(1.6) brightness(1.04)';
+        }
+        aplicar();
+        if (window.ResizeObserver) new ResizeObserver(aplicar).observe(el);
+      });
+    })();
+  </script>
 </body>
 </html>
