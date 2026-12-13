@@ -1654,6 +1654,15 @@
         rgba(244, 114, 182, 0.14);
     }
 
+
+    /* cor no topo só nas caixas centrais */
+    #filterPanel::before,
+    .panel-card-custom.magenta::before {
+      background:
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(140, 200, 255, 0.18);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
