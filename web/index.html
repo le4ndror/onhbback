@@ -1690,6 +1690,13 @@
     .custom-select-wrapper.open { z-index: 100 !important; }
     .custom-options-menu { z-index: 100 !important; }
 
+
+    .panel-card-custom > div:has(.custom-select-wrapper.open),
+    .panel-card-custom > *:has(.custom-select-wrapper.open) {
+      position: relative !important;
+      z-index: 100 !important;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
