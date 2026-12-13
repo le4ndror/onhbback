@@ -1620,6 +1620,40 @@
       z-index: 0;
     }
 
+
+    /* tons de cor no topo das caixas, como na imagem */
+    #filterPanel::before {
+      background:
+        radial-gradient(120% 52% at 50% 0%, rgba(45, 212, 191, .42), rgba(45, 212, 191, 0) 62%),
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(45, 212, 191, 0.14);
+    }
+    .panel-card-custom.blue::before,
+    .card-custom.blue::before {
+      background:
+        radial-gradient(120% 52% at 50% 0%, rgba(59, 130, 246, .48), rgba(59, 130, 246, 0) 62%),
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(59, 130, 246, 0.16);
+    }
+    .panel-card-custom.magenta::before {
+      background:
+        radial-gradient(120% 52% at 50% 0%, rgba(217, 70, 239, .40), rgba(217, 70, 239, 0) 62%),
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(217, 70, 239, 0.13);
+    }
+    .card-custom.green::before {
+      background:
+        radial-gradient(120% 52% at 50% 0%, rgba(52, 211, 153, .44), rgba(52, 211, 153, 0) 62%),
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(52, 211, 153, 0.15);
+    }
+    .card-custom.red::before {
+      background:
+        radial-gradient(120% 52% at 50% 0%, rgba(244, 114, 182, .42), rgba(244, 114, 182, 0) 62%),
+        radial-gradient(120% 90% at 30% 0%, rgba(255,255,255,.3), rgba(255,255,255,0) 55%),
+        rgba(244, 114, 182, 0.14);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
