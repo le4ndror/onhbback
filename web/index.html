@@ -1663,6 +1663,23 @@
         rgba(140, 200, 255, 0.18);
     }
 
+
+    /* menu de opções legível: vidro mais fosco, sem misturar com o fundo */
+    .custom-options-menu {
+      background: rgba(13, 27, 48, 0.90) !important;
+      backdrop-filter: blur(30px) saturate(160%);
+      -webkit-backdrop-filter: blur(30px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.42) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.55),
+        inset 0 0 0 1px rgba(255,255,255,.12),
+        inset 0 0 44px rgba(140,200,255,.14),
+        0 26px 56px rgba(0,0,0,.65) !important;
+    }
+    .custom-option { background: transparent !important; }
+    .custom-option:hover { background: rgba(255, 255, 255, 0.16) !important; }
+    .custom-option.selected { background: rgba(255, 255, 255, 0.24) !important; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between font-sans bg-[#1c1d1a] text-gray-100 selection:bg-leiahTeal selection:text-white">
