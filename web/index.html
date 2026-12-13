@@ -11,7 +11,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@700;800;900&family=Poppins:wght@400;600&family=Roboto:wght@300;400;500;700&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Archivo+Black&family=Montserrat:wght@700;800;900&family=Poppins:wght@400;600&family=Roboto:wght@300;400;500;700&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1777,6 +1777,28 @@
     }
     .card-custom.red::before {
       background: radial-gradient(58% 40% at 100% 0%, rgba(244, 114, 182, .50), rgba(244, 114, 182, 0) 70%);
+    }
+
+
+    /* ===== Teste: título no estilo da imagem (letra pesada metálica) ===== */
+    .hero-section h1 {
+      font-family: 'Archivo Black', 'Montserrat', sans-serif !important;
+      letter-spacing: -0.01em;
+      background: linear-gradient(180deg, #6e7f8f 0%, #93a5b5 42%, #c3d2de 78%, #e6eff6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(0,0,0,.65));
+      text-shadow: none;
+    }
+    .hero-section h1 span {
+      background: linear-gradient(180deg, #a1125c 0%, #e91e7f 45%, #ff5cab 80%, #ffb3d4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent !important;
+      text-shadow: none;
     }
 
   </style>
